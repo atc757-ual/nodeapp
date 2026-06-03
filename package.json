@@ -3,17 +3,25 @@
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
-  "scripts": {
-    "start": "node main",
-    "test": "jest"
-  },
+
   "author": "",
   "license": "ISC",
   "dependencies": {
     "express": "^4.17.3"
   },
-  "devDependencies": {
+ "scripts": {
+    "start": "node src/main",
+    "test": "jest",
+    "test-jenkins": "jest --reporters=default --reporters=jest-junit"
+},
+"jest-junit": {
+    "outputDirectory": "./coverage/",
+    "outputName": "test.results.xml",
+    "usePathForSuiteName": "true"
+},
+"devDependencies": {
     "jest": "^27.5.1",
+    "jest-junit": "^13.0.0",
     "supertest": "^6.2.2"
-  }
+}
 }
