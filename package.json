@@ -3,26 +3,31 @@
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
-
   "author": "",
   "license": "ISC",
   "dependencies": {
     "express": "^4.17.3"
   },
-"scripts": {
+  "scripts": {
     "start": "node src/main",
     "test": "jest",
     "test-jenkins": "jest --reporters=default --reporters=jest-junit",
     "coverage-jenkins": "jest --reporters=default --reporters=jest-junit --coverage --coverageReporters=text --coverageReporters=html --coverageDirectory=./coverage/"
-},
-"jest-junit": {
+  },
+  "jest-junit": {
     "outputDirectory": "./coverage/",
     "outputName": "test.results.xml",
     "usePathForSuiteName": "true"
-},
-"devDependencies": {
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.4.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "globals": "^17.6.0",
     "jest": "^27.5.1",
     "jest-junit": "^13.0.0",
     "supertest": "^6.2.2"
-}
+  },
+  "lint": "eslint src/**/*.js -f checkstyle -o coverage/eslint-result.xml"
 }
